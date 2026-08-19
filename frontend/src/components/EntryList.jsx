@@ -1,11 +1,14 @@
-import EntryCard from './EntryCard';
+import EntryCard from "./EntryCard";
 
-const EntryList = () => {
+const EntryList = ({ entries, loadEntries }) => {
   return (
     <section>
       <h2>Past Entries</h2>
-      <ul className="entry-list">
 
+      <ul className="entry-list">
+        {entries.map((entry) => (
+          <EntryCard key={entry.id} entry={entry} loadEntries={loadEntries} />
+        ))}
       </ul>
     </section>
   );
